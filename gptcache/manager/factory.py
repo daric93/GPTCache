@@ -30,7 +30,7 @@ def manager_factory(manager="map",
     :param max_size: the max size for the LRU cache in MapDataManager, defaults to 1000.
     :type max_size: int
     :param eviction_manager: The eviction manager, defaults to "memory".
-                             It supports "memory" and "redis" and 'no_op_eviction'.
+                             It supports "memory", "redis", "valkey" and 'no_op_eviction'.
     :type eviction_manager:  str
     :param get_data_container: a Callable to get the data container, defaults to None.
     :type get_data_container:  Callable
@@ -110,6 +110,18 @@ def manager_factory(manager="map",
         # if cache manager and eviction manager are both redis, we use no op redis to avoid redundant operations
         eviction_manager = "no_op_eviction"
         gptcache_log.info("Since Scalar Storage and Eviction manager are both redis, "
+                          "no_op_eviction will be used to avoid redundant operations.")
+        s.init_eviction_params(
+            maxmemory=eviction_params.get("maxmemory", scalar_params.get("maxmemory")),
+            policy=eviction_params.get("policy", scalar_params.get("policy")),
+            ttl=eviction_params.get("ttl", scalar_params.get("ttl")),
+            maxmemory_samples=eviction_params.get("maxmemory_samples", scalar_params.get("maxmemory_samples")),
+        )
+
+    if scalar == "valkey" and eviction_manager == "valkey":
+        # if cache manager and eviction manager are both valkey, we use no op eviction to avoid redundant operations
+        eviction_manager = "no_op_eviction"
+        gptcache_log.info("Since Scalar Storage and Eviction manager are both valkey, "
                           "no_op_eviction will be used to avoid redundant operations.")
         s.init_eviction_params(
             maxmemory=eviction_params.get("maxmemory", scalar_params.get("maxmemory")),

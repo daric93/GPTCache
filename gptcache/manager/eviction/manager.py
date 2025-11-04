@@ -39,6 +39,12 @@ class EvictionBase:
                 policy = None
             eviction_base = RedisCacheEviction(policy=policy, **kwargs)
             return eviction_base
+        if name == "valkey":
+            from gptcache.manager.eviction.valkey_eviction import ValkeyCacheEviction
+            if policy == "LRU":
+                policy = None
+            eviction_base = ValkeyCacheEviction(policy=policy, **kwargs)
+            return eviction_base
         if name == "no_op_eviction":
             from gptcache.manager.eviction.distributed_cache import NoOpEviction
             eviction_base = NoOpEviction()

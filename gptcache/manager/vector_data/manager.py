@@ -289,6 +289,26 @@ class VectorBase:
                 class_schema=class_schema,
                 top_k=top_k,
             )
+        elif name == "valkey":
+            from gptcache.manager.vector_data.valkey_vectorstore import ValkeyVectorStore
+            host = kwargs.get("host", "localhost")
+            port = kwargs.get("port", "6379")
+            user = kwargs.get("user", "")
+            password = kwargs.get("password", "")
+            namespace = kwargs.get("namespace", "")
+            dimension = kwargs.get("dimension", DIMENSION)
+            collection_name = kwargs.get("collection_name", COLLECTION_NAME)
+
+            vector_base = ValkeyVectorStore(
+                host=host,
+                port=port,
+                username=user,
+                password=password,
+                namespace=namespace,
+                dimension=dimension,
+                collection_name=collection_name,
+                top_k=top_k,
+            )
         else:
             raise NotFoundError("vector store", name)
         return vector_base

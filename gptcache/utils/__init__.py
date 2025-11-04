@@ -42,6 +42,7 @@ __all__ = [
     "import_redis",
     "import_qdrant",
     "import_weaviate",
+    "import_valkey"
     ]
 
 import importlib.util
@@ -267,3 +268,6 @@ def import_starlette():
 
 def import_weaviate():
     _check_library("weaviate-client")
+
+def import_valkey():
+    _check_library("valkey")

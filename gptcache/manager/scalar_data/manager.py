@@ -112,6 +112,15 @@ class CacheBase:
                 aws_profile_name=kwargs.get("aws_profile_name"),
                 aws_endpoint_url=kwargs.get("endpoint_url"),
             )
+        elif name == "valkey":
+            from gptcache.manager.scalar_data.valkey_storage import ValkeyCacheStorage
+
+            return ValkeyCacheStorage(
+                host=kwargs.pop("host", "localhost"),
+                port=kwargs.pop("port", 6379),
+                global_key_prefix=kwargs.pop("global_key_prefix", TABLE_NAME),
+                **kwargs
+            )
         else:
             raise NotFoundError("cache store", name)
         return cache_base
